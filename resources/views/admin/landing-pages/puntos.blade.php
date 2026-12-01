@@ -17,7 +17,7 @@
 
     <div class="card">
         <div class="card-body">
-            <p class="text-muted">Marca los puntos que estarán disponibles para esta landing. Si un punto pertenece a otra landing, se moverá a esta.</p>
+            <p class="text-muted">Marca los puntos que estarán disponibles para esta landing. Un mismo punto puede pertenecer a varias landings.</p>
             <form method="POST" action="{{ route('landing-pages-puntos-actualizar', ['id' => $landing['id']]) }}">
                 @csrf
                 <table id="landing-points-table" class="mb-0 table table-bordered table-hover">
@@ -33,11 +33,11 @@
                         @forelse($puntos as $punto)
                             <tr>
                                 <td class="text-center align-middle">
-                                    <input type="checkbox" name="point_ids[]" value="{{ $punto['id'] }}" @if((int) ($punto['landing_id'] ?? 0) === (int) $landing['id']) checked @endif>
+                                    <input type="checkbox" name="point_ids[]" value="{{ $punto['id'] }}" @if(in_array((int) $landing['id'], array_map('intval', $punto['landing_ids'] ?? []), true)) checked @endif>
                                 </td>
                                 <td>{{ $punto['nombre'] ?? 'Sin nombre' }}</td>
                                 <td>{{ $punto['direccion'] ?? 'Sin dirección' }}</td>
-                                <td>{{ $punto['landing_name'] ?? 'Sin landing asignada' }}</td>
+                                <td>{{ !empty($punto['landing_names']) ? implode(', ', $punto['landing_names']) : 'Sin landing asignada' }}</td>
                             </tr>
                         @empty
                             <tr><td colspan="4" class="text-center text-muted">No hay puntos de encuentro registrados.</td></tr>

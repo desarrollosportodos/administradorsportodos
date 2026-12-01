@@ -36,6 +36,7 @@
     <div><h4 class="mb-1">{{ $item['name'] }}</h4><span class="landing-code">/{{ $item['slug'] }}</span></div>
     <div class="ml-auto text-right"><span class="badge badge-{{ ($item['active'] ?? true) ? 'success' : 'secondary' }} px-2 py-1">{{ ($item['active'] ?? true) ? 'Activa' : 'Inactiva' }}</span><br><small class="text-muted">{{ count($item['modules'] ?? []) }} módulos</small></div>
 </div><div class="card-body">
+    <div class="mb-3"><a href="{{ route('landing-pages-puntos', ['id' => $item['id']]) }}" class="btn btn-outline-primary btn-sm"><i class="fas fa-map-marker-alt mr-1"></i> Gestionar puntos de esta landing</a></div>
     <form action="{{ route('landing-pages-actualizar', ['id' => $item['id']]) }}" method="POST" enctype="multipart/form-data">@csrf
         @include('admin.landing-pages.form', ['item' => $item])
         <div class="d-flex justify-content-between mt-3"><button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Guardar cambios</button></div>

@@ -99,8 +99,9 @@ class PuntosController extends Controller
       $deportes = $this->getDeportes();
       $paises = $this->getPaises();
       $servicios = $this->getServicios();
+      $landings = $this->getLandings();
       $asideactual = 3;
-      return view('admin.puntos.crear', compact('deportes', 'paises', 'servicios', 'asideactual'));
+      return view('admin.puntos.crear', compact('deportes', 'paises', 'servicios', 'landings', 'asideactual'));
    }
 
    /**
@@ -146,8 +147,9 @@ class PuntosController extends Controller
       $deportes = $this->getDeportes();
       $paises = $this->getPaises();
       $servicios = $this->getServicios();
+      $landings = $this->getLandings();
       $asideactual = 3;
-      return view('admin.puntos.editar', compact('deportes', 'data', 'paises', 'servicios', 'asideactual'));
+      return view('admin.puntos.editar', compact('deportes', 'data', 'paises', 'servicios', 'landings', 'asideactual'));
    }
 
    /**
@@ -340,6 +342,12 @@ class PuntosController extends Controller
       $post['redsocial'] = '49';
       $servicios = Apiservice::request("sportodos/servicios", $post);
       return $servicios;
+   }
+
+   public function getLandings()
+   {
+      $response = Apiservice::request('landing-pages', []);
+      return collect($response)->filter(fn ($landing) => is_array($landing) && isset($landing['id']))->values()->all();
    }
    /**
     * Funcion para retornar la informacion espacios asignados a un punto de encuentro

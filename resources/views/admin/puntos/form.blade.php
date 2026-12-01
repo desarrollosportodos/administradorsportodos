@@ -35,6 +35,20 @@
                             <input type="text" name="correo" class="form-control" value="{{old('correo', $data['correo'] ?? '')}}" >
                         </div>
                     </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="landing_ids">Landing / Comunidades</label>
+                            <select name="landing_ids[]" id="landing_ids" class="form-control" multiple size="4">
+                                @foreach (($landings ?? []) as $landing)
+                                    @php($selectedLandings = old('landing_ids', $data['landing_ids'] ?? (!empty($data['landing_id']) ? [$data['landing_id']] : [])))
+                                    <option value="{{ $landing['id'] }}" {{ in_array((string) $landing['id'], array_map('strval', (array) $selectedLandings), true) ? 'selected' : '' }}>
+                                        {{ $landing['name'] }} (/{{ $landing['slug'] }})
+                                    </option>
+                                @endforeach
+                            </select>
+                            <small class="form-text text-muted">Mantén presionada la tecla Ctrl/Cmd para seleccionar varias comunidades.</small>
+                        </div>
+                    </div>
                     <?php if(2==1){ ?>
                         <div class="col-sm-4 noclaseespacio3 noclaseespacio2">
                             <div class="form-group">
