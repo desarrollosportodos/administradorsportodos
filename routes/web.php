@@ -23,8 +23,10 @@ Route::group(['prefix' => 'administrador','namespace'=>'Admin','middleware'=>['a
     Route::get('landing-pages', 'LandingPageController@index')->name('landing-pages');
     Route::get('landing-pages/crear', 'LandingPageController@crearVista')->name('landing-pages-crear-vista');
     Route::get('landing-pages/{id}/editar', 'LandingPageController@editarVista')->name('landing-pages-editar-vista');
+    Route::get('landing-pages/{id}/puntos', 'LandingPageController@puntos')->name('landing-pages-puntos');
     Route::post('landing-pages/crear', 'LandingPageController@crear')->name('landing-pages-crear');
     Route::post('landing-pages/{id}/actualizar', 'LandingPageController@actualizar')->name('landing-pages-actualizar');
+    Route::post('landing-pages/{id}/puntos', 'LandingPageController@actualizarPuntos')->name('landing-pages-puntos-actualizar');
     Route::post('landing-pages/{id}/eliminar', 'LandingPageController@eliminar')->name('landing-pages-eliminar');
 
 
@@ -111,6 +113,9 @@ Route::group(['prefix' => 'administrador','namespace'=>'Admin','middleware'=>['a
     Route::get('usuarios/editar/{id}', 'UsuariosController@editar')->name('usuarios-editar');
     Route::post('usuarios/actualizar/{id}', 'UsuariosController@actualizar')->name('usuarios-actualizar');
     Route::post('usuarios/eliminar/{id}', 'UsuariosController@eliminar')->name('usuarios-eliminar');
+
+    Route::get('equipos', 'EquiposController@index')->name('equipos');
+    Route::post('equipos/{id}/cambiar-dueno', 'EquiposController@cambiarDueno')->name('equipos-cambiar-dueno');
 
 
     Route::get('cargapuntos', 'CargapuntosController@index')->name('cargapuntos');

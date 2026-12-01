@@ -82,6 +82,12 @@
                         Usuarios
                     </a>
                 </li>
+                <li class="<?php if( isset($asideactual) && $asideactual == 9 ) { echo "mm-active";  }?> ">
+                    <a href="{{ route("equipos") }}">
+                        <i class="metismenu-icon pe-7s-users"></i>
+                        Equipos
+                    </a>
+                </li>
                 <li  class="<?php if( isset($asideactual) && $asideactual == 6 ) { echo "mm-active";  }?> ">
                     <a>
                         <i class="metismenu-icon pe-7s-rocket"></i>

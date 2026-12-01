@@ -33,6 +33,32 @@ class LandingPageController extends Controller
         return view('admin.landing-pages.editar', compact('item'));
     }
 
+    public function puntos($id)
+    {
+        $response = Apiservice::request('landing-pages/'.$id.'/points');
+        if (!is_array($response) || empty($response['landing'])) {
+            return redirect()->route('landing-pages')->with('error', 'La landing page no fue encontrada.');
+        }
+
+        $landing = $response['landing'];
+        $puntos = $response['points'] ?? [];
+        return view('admin.landing-pages.puntos', compact('landing', 'puntos'));
+    }
+
+    public function actualizarPuntos(Request $request, $id)
+    {
+        $response = Apiservice::request('landing-pages/'.$id.'/points/sync', [
+            'point_ids' => $request->input('point_ids', []),
+        ], 1);
+
+        if (empty($response['ok'])) {
+            return redirect()->back()->with('error', $response['error'] ?? $response['message'] ?? 'No se pudieron actualizar los puntos.');
+        }
+
+        return redirect()->route('landing-pages-puntos', ['id' => $id])
+            ->with('mensaje', 'Puntos de encuentro actualizados correctamente.');
+    }
+
     public function crear(Request $request)
     {
         $data = $request->all();
